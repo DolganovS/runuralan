@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Новости — Рануралан{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Новости</p>
+    <h1>События и забеги</h1>
+    <p class="page-sub">Анонсы клубных стартов, итоги забегов и всё, что стоит знать участникам.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="news-list">
+      {% for n in news %}
+      <article class="news-item news-item-lg">
+        <span class="news-date">{{ n.date }}</span>
+        <h2>{{ n.title }}</h2>
+        <p>{{ n.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Рануралан — беговой клуб{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <polyline points="2,30 10,14 16,22 22,8 30,20 38,10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-text">Рануралан</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="/" class="{{ 'is-active' if active == 'home' }}">Клуб</a>
+      <a href="/schedule" class="{{ 'is-active' if active == 'schedule' }}">Расписание</a>
+      <a href="/news" class="{{ 'is-active' if active == 'news' }}">Новости</a>
+      <a href="/contacts" class="{{ 'is-active' if active == 'contacts' }}">Контакты</a>
+      <a href="/register" class="nav-cta {{ 'is-active' if active == 'register' }}">Записаться</a>
+    </nav>
+
+    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+    <a href="/">Клуб</a>
+    <a href="/schedule">Расписание</a>
+    <a href="/news">Новости</a>
+    <a href="/contacts">Контакты</a>
+    <a href="/register" class="nav-cta">Записаться</a>
+  </nav>
+  <svg class="contour-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,12 C150,2 250,22 400,12 C550,2 650,22 800,12 C950,2 1050,22 1200,12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <svg class="contour-divider flip" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,12 C150,2 250,22 400,12 C550,2 650,22 800,12 C950,2 1050,22 1200,12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text small">Рануралан</span>
+      <p>Беговой клуб для тех, кто бегает по асфальту, тропам и хребтам — вместе, регулярно, без снобизма.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Клуб</h4>
+        <a href="/">О клубе</a>
+        <a href="/schedule">Расписание</a>
+        <a href="/news">Новости</a>
+      </div>
+      <div>
+        <h4>Участие</h4>
+        <a href="/register">Записаться</a>
+        <a href="/contacts">Контакты</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Рануралан</span>
+    <span>Бег объединяет</span>
+  </div>
+</footer>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

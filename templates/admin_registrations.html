@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Заявки — Рануралан{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Служебная страница</p>
+    <h1>Заявки на вступление</h1>
+    <p class="page-sub">Эта страница не в общей навигации — доступна по прямой ссылке /admin/registrations. В реальном проекте её стоит закрыть паролем.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% if entries %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Дата</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Уровень</th><th>Комментарий</th></tr>
+        </thead>
+        <tbody>
+          {% for e in entries %}
+          <tr>
+            <td>{{ e.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td>{{ e.name }}</td>
+            <td>{{ e.phone }}</td>
+            <td>{{ e.email or '—' }}</td>
+            <td>{{ e.level }}</td>
+            <td>{{ e.comment or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>Заявок пока нет.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

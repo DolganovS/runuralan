@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Контакты — Рануралан{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Контакты</p>
+    <h1>Как нас найти</h1>
+    <p class="page-sub">Пиши в телеграм-чат клуба или напрямую организаторам — ответим и поможем сориентироваться перед первой тренировкой.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contacts-grid">
+    <div class="contact-card">
+      <h3>Телеграм-чат клуба</h3>
+      <p>Основной канал общения: анонсы, перенос тренировок из-за погоды, совместные поездки на старты.</p>
+      <a href="#" class="link-more">t.me/ranuralan →</a>
+    </div>
+    <div class="contact-card">
+      <h3>Организаторы</h3>
+      <p>Егор — по вопросам расписания и тренировок.<br>Марина — по вопросам регистрации и клубных забегов.</p>
+      <a href="mailto:club@ranuralan.example" class="link-more">club@ranuralan.example →</a>
+    </div>
+    <div class="contact-card">
+      <h3>Точки сбора</h3>
+      <p>Стадион «Динамо», парк у пруда, набережная и парковка лесопарка у подножья хребта — точный адрес каждой тренировки в расписании.</p>
+      <a href="/schedule" class="link-more">Смотреть расписание →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

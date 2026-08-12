@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Записаться — Рануралан{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Регистрация</p>
+    <h1>Записаться в клуб</h1>
+    <p class="page-sub">Оставь контакты — напишем перед ближайшей тренировкой и расскажем, где и во сколько сбор.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+    {% if ok %}
+    <div class="success-box">
+      <h2>Заявка принята</h2>
+      <p>Мы получили твои данные и свяжемся перед ближайшей подходящей тренировкой. До встречи на старте!</p>
+      <a href="/schedule" class="btn btn-ghost">Посмотреть расписание</a>
+    </div>
+    {% else %}
+    <form class="reg-form" method="post" action="/register">
+      <div class="field">
+        <label for="name">Имя и фамилия</label>
+        <input type="text" id="name" name="name" required placeholder="Как к тебе обращаться">
+      </div>
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+7 900 000-00-00">
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="optional">(необязательно)</span></label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="level">Уровень подготовки</label>
+        <select id="level" name="level" required>
+          <option value="Новичок">Новичок — только начинаю бегать</option>
+          <option value="Средний">Средний — бегаю регулярно</option>
+          <option value="Продвинутый">Продвинутый — есть опыт стартов</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="comment">Комментарий <span class="optional">(необязательно)</span></label>
+        <textarea id="comment" name="comment" rows="3" placeholder="Травмы, ограничения, пожелания по тренировкам"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

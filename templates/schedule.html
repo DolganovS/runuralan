@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Расписание — Рануралан{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Расписание</p>
+    <h1>Тренировки клуба</h1>
+    <p class="page-sub">Четыре тренировки в неделю — от интервалов на стадионе до длительных трейлов. Приходить можно на любую, регистрация не нужна, кроме отдельно анонсированных событий.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="schedule-list">
+      {% for t in trainings %}
+      <div class="schedule-row">
+        <div class="schedule-day">
+          <span class="day-name">{{ t.day }}</span>
+          <span class="day-time">{{ t.time }}</span>
+        </div>
+        <div class="schedule-body">
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.place }}</p>
+        </div>
+        <div class="schedule-level">
+          <span class="tag">{{ t.level }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="note-box">
+      <h3>Что взять с собой</h3>
+      <p>Кроссовки под тип покрытия (для субботних трейлов — с хорошим протектором), вода, при длительной пробежке — что-нибудь перекусить на середину дистанции. В холодное время — ветровка и перчатки, на хребте бывает холоднее, чем в городе.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Рануралан — беговой клуб{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Беговой клуб · основан 2023</p>
+    <h1>Рануралан</h1>
+    <p class="hero-sub">Бегаем по асфальту, тропам и хребтам. Четыре тренировки в неделю, любой уровень подготовки, без снобизма — важен не темп, а то, что вышел.</p>
+    <div class="hero-actions">
+      <a href="/register" class="btn btn-primary">Записаться на пробную тренировку</a>
+      <a href="/schedule" class="btn btn-ghost">Смотреть расписание</a>
+    </div>
+  </div>
+  <svg class="elevation" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="0,140 90,120 180,130 260,70 340,90 430,40 520,60 610,20 700,55 800,35 880,75 970,50 1060,95 1150,80 1200,100"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <polyline points="0,140 90,120 180,130 260,70 340,90 430,40 520,60 610,20 700,55 800,35 880,75 970,50 1060,95 1150,80 1200,100 1200,160 0,160"
+      fill="url(#elevFill)" stroke="none" opacity="0.5"/>
+    <defs>
+      <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="currentColor" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</section>
+
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <p class="eyebrow">О клубе</p>
+      <h2>Бег — это не только километры</h2>
+      <p>Рануралан — это сообщество бегунов, которые тренируются вместе три-четыре раза в неделю: интервалы на стадионе, темповые пробежки по городу и длительные трейлы за его пределами. Мы не гонимся за медалями любой ценой — но с радостью помогаем тем, кто готовится к своему первому забегу или личному рекорду.</p>
+      <p>Тренировки бесплатны для участников клуба. Единственное условие — регулярность и уважение к тем, кто рядом, независимо от темпа.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <span class="stat-num">120+</span>
+        <span class="stat-label">участников</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">тренировки в неделю</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">года вместе</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Ближайшие тренировки</p>
+      <h2>На этой неделе</h2>
+    </div>
+    <div class="card-grid">
+      {% for t in next_trainings %}
+      <div class="card">
+        <div class="card-top">
+          <span class="card-day">{{ t.day }}</span>
+          <span class="card-time">{{ t.time }}</span>
+        </div>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.place }}</p>
+        <span class="tag">{{ t.level }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="/schedule" class="link-more">Всё расписание →</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Новости</p>
+      <h2>Что происходит в клубе</h2>
+    </div>
+    <div class="news-grid">
+      {% for n in latest_news %}
+      <article class="news-item">
+        <span class="news-date">{{ n.date }}</span>
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <a href="/news" class="link-more">Все новости →</a>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <h2>Первая тренировка — просто приходи</h2>
+    <p>Не нужно готовиться заранее. Оставь контакты — пришлём место и время сбора перед ближайшей тренировкой.</p>
+    <a href="/register" class="btn btn-primary">Записаться</a>
+  </div>
+</section>
+
+{% endblock %}
